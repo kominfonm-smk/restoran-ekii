@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Rumah Makan Bergambar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f4f6f9;
+        }
+        h1 {
+            text-align: center;
+        }
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .menu-item {
+            background: rgb(19, 142, 158);
+            border: 1px solid #000000;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        input[type='number'] {
+            width: 60px;
+            margin-top: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .struk, .total {
+            background: white;
+            padding: 15px;
+            margin-top: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        /* Login box */
+        #loginBox {
+            max-width: 350px;
+            margin: 100px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        #loginBox input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #loginBox h2 {
+            color: #333; /* Warna teks judul login */
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        #loginBox input::placeholder {
+            color: #999; /* Warna teks placeholder */
+            font-style: italic;
+        }
+        #loginBox button {
+            background-color: #ff6b35; /* Warna tombol login */
+            color: white;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        #loginBox button:hover {
+            background-color: #e55a2b; /* Warna tombol login saat hover */
+        }
+        #loginBox .tax-info {
+            color: #666; /* Warna teks informasi pajak */
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        #menuSection {
+            display: none; /* sembunyikan dulu sampai login */
+        }
+        /* Tambahan background login */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("https://storage.googleapis.com/narasi-production.appspot.com/production/medium/1730373274631/pemilik-pagi-sore-rumah-makan-padang-premium-kecintaan-warga-jakarta-medium.jpg") no-repeat center center fixed;
+            background-size: cover;
+            filter: brightness(0.6);
+            z-index: -1;
+        }
+        /* Style untuk metode pembayaran */
+        .payment-method {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .payment-option img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        /* Style untuk konfirmasi pembayaran */
+        .payment-confirm {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+        .payment-confirm h3 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        .payment-details {
+            margin: 15px 0;
+            text-align: left;
+        }
+        .payment-details p {
+            margin: 8px 0;
+        }
+        .confirm-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .confirm-btn:hover {
+            background-color: #45a049;
+        }
+        .success-message {
+            display: none;
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Animasi loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Style untuk input field */
+        .input-field {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .input-group {
+            margin-top: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        /* Tombol untuk pesanan baru */
+        .new-order-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        .new-order-btn:hover {
+            background-color: #0b7dda;
+        }
+        /* Info pajak */
+        .tax-info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        /* Style untuk struk yang diperbarui */
+        .struk-container {
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            font-family: 'Courier New', monospace;
+            border: 1px dashed #ccc;
+            display: none;
+        }
+        .struk-header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .struk-header h2 {
+            margin: 0;
+            color: #333;
+            font-size: 24px;
+        }
+        .struk-header p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .struk-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .struk-items {
+            margin-bottom: 15px;
+        }
+        .struk-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px dotted #eee;
+        }
+        .struk-item-name {
+            flex-grow: 1;
+        }
+        .struk-item-qty {
+            width: 50px;
+            text-align: center;
+        }
+        .struk-item-price {
+            width: 100px;
+            text-align: right;
+        }
+        .struk-summary {
+            margin-top: 15px;
+            border-top: 1px dashed #ccc;
+            padding-top: 15px;
+        }
+        .struk-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .struk-summary-row.total {
+            font-weight: bold;
+            font-size: 16px;
+            border-top: 1px solid #333;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+        .struk-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+            font-size: 12px;
+            color: #666;
+        }
+        .struk-payment-method {
+            text-align: center;
+            margin: 15px 0;
+            padding: 8px;
+            background-color: #f8f8f8;
+            border-radius: 4px;
+        }
+        .struk-payment-method img {
+            height: 24px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+<div id="loginBox">
+    <h2>kasir ekiwsurekiw 🍽️</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <div class="tax-info">
+        <p>© 2023 Rumah Makan Ekiw</p>
+    </div>
+</div>
+<div id="menuSection">
+    <h1>Rumah Makan makan ekiw 🍽️</h1>
+    <div class="menu-container" id="menu">
+        <div class="menu-item">
+            <img src="https://asset.kompas.com/crops/yc5vBBn_kny5uxIg5QNuj7Qzx6c=/0x0:1000x667/1200x800/data/photo/2024/03/21/65fbab7732136.jpeg" alt="Soto Ayam">
+            <h3>Soto Ayam</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="Soto Ayam" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p2/217/2025/04/25/resep-sate-madura-2415576297.jpg" alt="Sate Ayam">
+            <h3>Sate Ayam</h3>
+            <p>Rp 20.000</p>
+            <input type="number" min="0" value="0" data-nama="Sate Ayam" data-harga="20000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmf_HqtloSYNKe1KO_MY4oPXBaFw6zRXxjww&s" alt="Nasi Goreng">
+            <h3>Nasi Goreng</h3>
+            <p>Rp 25.000</p>
+            <input type="number" min="0" value="0" data-nama="Nasi Goreng" data-harga="25000">
+        </div>
+        <div class="menu-item">
+            <img src="https://awsimages.detik.net.id/community/media/visual/2020/07/06/nasi-padang.jpeg" alt="Nasi Padang">
+            <h3>Nasi Padang</h3>
+            <p>Rp 22.000</p>
+            <input type="number" min="0" value="0" data-nama="Nasi Padang" data-harga="22000">
+        </div>
+        <div class="menu-item">
+            <img src="https://miro.medium.com/1*l9b4MMbgFaqz7KH65xDZOw.jpeg" alt="Bakso Urat">
+            <h3>Bakso Urat</h3>
+            <p>Rp 15.000</p>
+            <input type="number" min="0" value="0" data-nama="Bakso Urat" data-harga="15000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDOaGciK6yIDXsuJnZ0Ag6W1GNfnyjTZXqeg&s" alt="Mie Ayam">
+            <h3>Mie Ayam</h3>
+            <p>Rp 12.000</p>
+            <input type="number" min="0" value="0" data-nama="Mie Ayam" data-harga="12000">
+        </div>
+        <div class="menu-item">
+            <img src="https://buckets.sasa.co.id/v1/AUTH_Assets/Assets/p/website/medias/page_medias/nasi_ayam_bakar.jpg" alt="Ayam Bakar">
+            <h3>Ayam Bakar</h3>
+            <p>Rp 23.000</p>
+            <input type="number" min="0" value="0" data-nama="Ayam Bakar" data-harga="23000">
+        </div>
+        <div class="menu-item">
+            <img src="https://markaindo.com/wp-content/uploads/2024/11/image-1.png" alt="dimsum mentai">
+            <h3>dimsum mentai</h3>
+            <p>Rp 25.000</p>
+            <input type="number" min="0" value="0" data-nama="dimsum mentai" data-harga="25000">
+        </div>
+        <div class="menu-item">
+            <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p2/71/2025/06/03/gudeg-2-1775690024.jpg" alt="GUDEG">
+            <h3>GUDEG</h3>
+            <p>Rp 20.000</p>
+            <input type="number" min="0" value="0" data-nama="Gudeg" data-harga="20000">
+        </div>
+        <div class="menu-item">
+            <img src="https://mrkriuk.id/blog/wp-content/uploads/2024/02/Bahan-Baku-Ayam-Geprek.jpg" alt="Ayam Geprek">
+            <h3>Ayam Geprek</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="Ayam Geprek" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSODPH7xKeJtwG378TfBMpPz0CwAniVIXk6vQ&s" alt="Lontong Sayur">
+            <h3>Lontong Sayur</h3>
+            <p>Rp 10.000</p>
+            <input type="number" min="0" value="0" data-nama="Lontong Sayur" data-harga="10000">
+        </div>
+        <div class="menu-item">
+            <img src="https://awsimages.detik.net.id/community/media/visual/2021/05/21/resep-sayur-asem-jawa_43.jpeg?w=600&q=90" alt="Sayur Asem">
+            <h3>Sayur Asem</h3>
+            <p>Rp 7.000</p>
+            <input type="number" min="0" value="0" data-nama="Sayur Asem" data-harga="7000">
+        </div>
+        <div class="menu-item">
+            <img src="https://i0.wp.com/resepkoki.id/wp-content/uploads/2017/11/Resep-Martabak-telur.jpg?fit=1920%2C1824&ssl=1" alt="Martabak Telur">
+            <h3>Martabak Telur</h3>
+            <p>Rp 25.000</p>
+            <input type="number" min="0" value="0" data-nama="Martabak Telur" data-harga="25000">
+        </div>
+        <div class="menu-item">
+            <img src="https://kulinerkota.com/wp-content/uploads/2022/01/bakmijawa.sultan.gunungkidul_195264222_1365397420506747_3782605821343970455_n.jpg" alt="Bakmi Jawa">
+            <h3>Bakmi Jawa</h3>
+            <p>Rp 16.000</p>
+            <input type="number" min="0" value="0" data-nama="Bakmi Jawa" data-harga="16000">
+        </div>
+        <div class="menu-item">
+            <img src="https://radarmukomuko.bacakoran.co/upload/60bcd094e9440e3fa7ca1af1f9acbe29.jpg" alt="Pempek Palembang">
+            <h3>Pempek Palembang</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="Pempek" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYoeOlKdHpAvWoMlAKEpXno5JoqzV4ytuxkw&s" alt="Roti Bakar">
+            <h3>Roti Bakar</h3>
+            <p>Rp 10.000</p>
+            <input type="number" min="0" value="0" data-nama="Roti Bakar" data-harga="10000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz3ygrLliIpKh1DBpyVXCJMnZHxwbGiS-bvw&s" alt="Ayam Goreng Mentega">
+            <h3>Ayam Goreng Mentega</h3>
+            <p>Rp 22.000</p>
+            <input type="number" min="0" value="0" data-nama="Ayam Goreng Mentega" data-harga="22000">
+        </div>
+        <div class="menu-item">
+            <img src="https://nibble-images.b-cdn.net/nibble/original_images/mie-nyemek-di-jogja-01.jpeg?class=large" alt="Mie Nyemek">
+            <h3>Mie Nyemek</h3>
+            <p>Rp 13.000</p>
+            <input type="number" min="0" value="0" data-nama="Mie Nyemek" data-harga="13000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFn5LDoVUws4kH5DX3dxyufs1TJyocJhTJCQ&s" alt="Kentang Goreng">
+            <h3>Kentang Goreng</h3>
+            <p>Rp 10.000</p>
+            <input type="number" min="0" value="0" data-nama="Kentang Goreng" data-harga="10000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img-global.cpcdn.com/recipes/6e3d02fc0826973c/1200x630cq80/photo.jpg" alt="Gulai Telur">
+            <h3>Gulai Telur</h3>
+            <p>Rp 13.000</p>
+            <input type="number" min="0" value="0" data-nama="Gulai Telur" data-harga="13000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6k54ZeBIvAZE4Thprc5f4R7BiTzvMhBxLmg&s" alt="Ayam Kremes">
+            <h3>Ayam Kremes</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="Ayam Kremes" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src="https://www.dapurkobe.co.id/wp-content/uploads/fire-chicken-wings.jpg" alt="Chicken Wings">
+            <h3>Chicken Wings</h3>
+            <p>Rp 25.000</p>
+            <input type="number" min="0" value="0" data-nama="Chicken Wings" data-harga="25000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img-global.cpcdn.com/recipes/b6a4d58ebcf48674/1200x630cq80/photo.jpg" alt="Sop Buntut">
+            <h3>Sop Buntut</h3>
+            <p>Rp 35.000</p>
+            <input type="number" min="0" value="0" data-nama="Sop Buntut" data-harga="35000">
+        </div>
+        <div class="menu-item">
+            <img src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/1200x675/photo/2024/05/05/134827686.jpg" alt="Semur Daging">
+            <h3>Semur Daging</h3>
+            <p>Rp 24.000</p>
+            <input type="number" min="0" value="0" data-nama="Semur Daging" data-harga="24000">
+        </div>
+        <div class="menu-item">
+            <img src="https://i0.wp.com/resepkoki.id/wp-content/uploads/2016/10/Resep-Ikan-Bakar.jpg?fit=1920%2C1610&ssl=1" alt="Ikan Bakar">
+            <h3>Ikan Bakar</h3>
+            <p>Rp 30.000</p>
+            <input type="number" min="0" value="0" data-nama="Ikan Bakar" data-harga="30000">
+        </div>
+        <div class="menu-item">
+            <img src="https://www.sharmispassions.com/wp-content/uploads/2021/04/hot-chocolate-recipe4.jpg" alt="Hot chocolate" />
+            <h3>Hot chocolate</h3>
+            <p>Rp 16.000</p>
+            <input type="number" min="0" value="0" data-nama="hot chocolate" data-harga="16000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img.pikbest.com/png-images/20250326/dragon-fruits-juice-png-image_11629725.png!bw700" alt="Jus Buah Naga" />
+            <h3>Jus Buah Naga</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="jus buah naga" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src="https://cdn.rri.co.id/berita/Manado/o/1730713043036-r98bpsfe/berntbyzs0kocze.png" alt="Jus Apel" />
+            <h3>Jus Apel</h3>
+            <p>Rp 16.000</p>
+            <input type="number" min="0" value="0" data-nama="jus apel" data-harga="16000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img-global.cpcdn.com/recipes/2369b52b3d8c5f3b/680x781cq80/es-teh-leci-rasa-resto-tanpa-sirup-leci-foto-resep-utama.jpg" alt="Es Leci" />
+            <h3>Es Leci</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="es leci" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src=" https://img.pikbest.com/photo/20250513/fresh-tropical-mango-juice-with-ripe-_11713913.jpg!w700wp" alt="Jus Mangga" />
+            <h3>Jus Mangga</h3>
+            <p>Rp 16.000</p>
+            <input type="number" min="0" value="0" data-nama="jus mangga" data-harga="16000">
+        </div>
+        <div class="menu-item">
+            <img src="https://cdn1.foodviva.com/static-content/food-images/juice-recipes/strawberry-juice-recipe/strawberry-juice-recipe.jpg" alt="Jus Stroberi" />
+            <h3>Jus Stroberi</h3>
+            <p>Rp 16.000</p>
+            <input type="number" min="0" value="0" data-nama="jus stroberi" data-harga="16000">
+        </div>
+        <div class="menu-item">
+            <img src="https://kabarjombang.com/wp-content/uploads/2023/03/es-cincau.jpg" alt="Es Cincau" />
+            <h3>Es Cincau</h3>
+            <p>Rp 12.000</p>
+            <input type="number" min="0" value="0" data-nama="es cincau" data-harga="12000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img.pikbest.com/origin/09/31/19/58xpIkbEsTYMT.jpg!w700wp" alt="Milkshake Cokelat" />
+            <h3>Milkshake Cokelat</h3>
+            <p>Rp 22.000</p>
+            <input type="number" min="0" value="0" data-nama="Milkshake cokelat" data-harga="22000">
+        </div>
+        <div class="menu-item">
+            <img src="https://image.idntimes.com/post/20190507/es-campur-bandung-cirebon-483a1ad02721c4a36f42b0cd7f1c21cd.jpg" alt="Es campur" />
+            <h3>Es campur</h3>
+            <p>Rp 13.000</p>
+            <input type="number" min="0" value="0" data-nama="es campur" data-harga="13000">
+        </div>
+        <div class="menu-item">
+            <img src="https://www.herworld.co.id/gallery/teaser/Cara-Membuat-Es-Soda-Gembira_41_20180228172400.jpg" alt="Es soda gembira" />
+            <h3>Es soda gembira</h3>
+            <p>Rp 15.000</p>
+            <input type="number" min="0" value="0" data-nama="es soda gembira" data-harga="15000">
+        </div>
+        <div class="menu-item">
+            <img src="https://imgx.sonora.id/crop/0x0:0x0/x/photo/2023/10/22/640d6eac51567jpg-20231022060908.jpg" alt="Es Cendol" />
+            <h3>Es Cendol</h3>
+            <p>Rp 13.000</p>
+            <input type="number" min="0" value="0" data-nama="es cendol" data-harga="13000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img.lazcdn.com/g/p/07e6c6496086643fe4bb4a7d1500cd03.jpg_720x720q80.jpg" alt="Boba Brown Sugar" />
+            <h3>Boba Brown Sugar</h3>
+            <p>Rp 25.000</p>
+            <input type="number" min="0" value="0" data-nama="Brown sugar" data-harga="25000">
+        </div>
+        <div class="menu-item">
+            <img src="https://imgx.sonora.id/crop/0x0:0x0/x/photo/2023/10/22/640d6eac51567jpg-20231022060908.jpg" alt="Thai Tea" />
+            <h3>Thai Tea</h3>
+            <p>Rp 15.000</p>
+            <input type="number" min="0" value="0" data-nama="thai tea" data-harga="15000">
+        </div>
+        <div class="menu-item">
+            <img src="https://awsimages.detik.net.id/community/media/visual/2019/07/01/844ad4d1-38e3-4d89-b45f-f2fb172dcacc.jpeg?w=600&q=90" alt="Cappuccino" />
+            <h3>Cappuccino</h3>
+            <p>Rp 18.000</p>
+            <input type="number" min="0" value="0" data-nama="Cappuccino" data-harga="18000">
+        </div>
+        <div class="menu-item">
+            <img src="https://res.cloudinary.com/dk0z4ums3/image/upload/v1698734199/attached_image/10-manfaat-jus-melon-untuk-kesehatan-tubuh.jpg" alt="Jus Melon" />
+            <h3>Jus Melon</h3>
+            <p>Rp 12.000</p>
+            <input type="number" min="0" value="0" data-nama="Jus Melon" data-harga="12000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKSQjS_pBDibwBuBcFxmP6Jbp5RUwz4TX4Kw&s" alt="Air Mineral">
+            <h3>Air Mineral</h3>
+            <p>Rp 4.000</p>
+            <input type="number" min="0" value="0" data-nama="Air Mineral" data-harga="4000">
+        </div>
+        <div class="menu-item">
+            <img src="https://res.cloudinary.com/dk0z4ums3/image/upload/v1708574013/attached_image/8-manfaat-wedang-jahe-untuk-kesehatan-dan-cara-membuatnya.jpg" alt="Wedang Jahe">
+            <h3>Wedang Jahe</h3>
+            <p>Rp 6.000</p>
+            <input type="number" min="0" value="0" data-nama="Wedang Jahe" data-harga="6000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw3DynDa90fQe71VtlU7ogVDjJ8zkDliaEiAwI3fKEDimAJJ-9nos8ja23QxBJ60vzvZU&usqp=CAU" alt="Jus Alpukat" />
+            <h3>Jus Alpukat</h3>
+            <p>Rp 10.000</p>
+            <input type="number" min="0" value="0" data-nama="Jus Alpukat" data-harga="10000" />
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH9kgiv6ILQmMolEVzYdEidWaVixIjQi99Bw&s" alt="Es Kelapa Muda">
+            <h3>Es Kelapa Muda</h3>
+            <p>Rp 12.000</p>
+            <input type="number" min="0" value="0" data-nama="Es Kelapa Muda" data-harga="12000">
+        </div>
+        <div class="menu-item">
+            <img src="https://d1vbn70lmn1nqe.cloudfront.net/prod/wp-content/uploads/2022/08/05072542/manfaat-mengonsumsi-jus-mangga-untuk-kesehatan-tubuh-halodoc.jpg" alt="Jus Mangga">
+            <h3>Jus Mangga</h3>
+            <p>Rp 8.000</p>
+            <input type="number" min="0" value="0" data-nama="Jus Mangga" data-harga="8000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC-8vv4sM7bpMcEwsbWpZxoxjB-tBdnQCgx0kKdfkFV4tHdprFvVch0vNYKumAOrCJtlY&usqp=CAU" alt="Susu Jahe">
+            <h3>Susu Jahe</h3>
+            <p>Rp 7.000</p>
+            <input type="number" min="0" value="0" data-nama="Susu Jahe" data-harga="7000">
+        </div>
+        <div class="menu-item">
+            <img src="https://img.okezone.com/content/2015/08/12/298/1194726/makan-berat-minumannya-juga-cocok-es-kopi-hitam-zIBtJqlkz9.jpg" alt="Es Kopi Hitam">
+            <h3>Es Kopi Hitam</h3>
+            <p>Rp 8.000</p>
+            <input type="number" min="0" value="0" data-nama="Es Kopi Hitam" data-harga="8000">
+        </div>
+        <div class="menu-item">
+            <img src="https://dcostseafood.id/wp-content/uploads/2021/12/JUS-JAMBU-1.jpg" alt="Jus Jambu">
+            <h3>Jus Jambu</h3>
+            <p>Rp 9.000</p>
+            <input type="number" min="0" value="0" data-nama="Jus Jambu" data-harga="9000">
+        </div>
+        <div class="menu-item">
+            <img src="https://setaraberdaya.com/image/produk/Salinan%20dari%20Salinan%20dari%20Banner%20Promosi%20Es%20Teh%20Jumbo%20(100%20x%20150%20cm)%20-%201.png-1704523881.png" alt="Es Teh">
+            <h3>Es Teh</h3>
+            <p>Rp5.000</p>
+            <input type="number" min="0" value="0" data-nama="Es Teh" data-harga="5000">
+        </div>
+        <div class="menu-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSKzYCR528YdDTjx8WXwHnh1zzWFCjdKyQ-9tHs1jHLHOy60LMm_Yk76UcUnPOfBFNKWY&usqp=CAU" alt="Es Jeruk">
+            <h3>Es Jeruk</h3>
+            <p>Rp 6.000</p>
+            <input type="number" min="0" value="0" data-nama="Es Jeruk" data-harga="6000">
+        </div>
+    </div>
+    
+    <div class="payment-method">
+        <h3>Pilih Metode Pembayaran:</h3>
+        <div class="payment-option">
+            <img src=" https://static.tildacdn.com/tild3466-3034-4261-b964-666531366236/jual-saldo-dana.png" alt="DANA">
+            <label>
+                <input type="radio" name="payment" value="dana" checked> DANA
+            </label>
+        </div>
+        <div class="payment-option">
+            <img src="https://cdn.prod.website-files.com/62b477ccbf74cf1bbe23236d/64ad767d9067ac30b4d0d1b7_Virtual%20Account%20GoPay%201.jpeg" alt="Gopay">
+            <label>
+                <input type="radio" name="payment" value="gopay"> GoPay
+            </label>
+        </div>
+        <div class="payment-option">
+            <img src=" https://harianmuba.bacakoran.co/upload/a658f4f33c71af8d056004357654bd86.jpg" alt="OVO">
+            <label>
+                <input type="radio" name="payment" value="ovo"> OVO
+            </label>
+        </div>
+        <div class="payment-option">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ_xvw4hXHiOn47jBHaalilegZr1NEnDPjaw&s" alt="QRIS">
+            <label>
+                <input type="radio" name="payment" value="qris"> QRIS
+            </label>
+        </div>
+        <div class="payment-option">
+            <img src="https://cdn1-production-images-kly.akamaized.net/dV5G0GNaQcGqzre8cELS9pOUhAk=/800x450/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/2094530/original/081930000_1523966205-Banner__4_.jpg" alt="Tunai">
+            <label>
+                <input type="radio" name="payment" value="tunai"> Tunai
+            </label>
+        </div>
+        <div class="payment-option">
+            <img src="https://e7.pngegg.com/pngimages/382/83/png-clipart-bank-transfer-logo-wire-transfer-electronic-funds-transfer-bank-payment-computer-icons-bank-text-rectangle.png" alt="Transfer Bank">
+            <label>
+                <input type="radio" name="payment" value="transfer"> Transfer Bank
+            </label>
+        </div>
+    </div>
+    
+    <div class="tax-info">
+        <p>*Harga belum termasuk pajak 10%</p>
+    </div>
+    
+    <button onclick="generateReceipt()">Hitung Total & Tampilkan Struk</button>
+    
+    <!-- Struk yang diperbarui -->
+    <div id="strukContainer" class="struk-container">
+        <div class="struk-header">
+            <h2>kasir rumah makan ekiw🍽️</h2>
+            <p>Jl. Kuliner No. 123, Jakarta</p>
+            <p>Telp: (021) 12345678</p>
+        </div>
+        
+        <div class="struk-info">
+            <div>Tanggal: <span id="strukDate"></span></div>
+            <div>Kasir: <span id="strukKasir"></span></div>
+        </div>
+        
+        <div class="struk-info">
+            <div>No. Transaksi: <span id="strukNumber"></span></div>
+            <div>Waktu: <span id="strukTime"></span></div>
+        </div>
+        
+        <div class="struk-items" id="strukItems">
+            <!-- Item pesanan akan ditampilkan di sini -->
+        </div>
+        
+        <div class="struk-summary">
+            <div class="struk-summary-row">
+                <div>Subtotal:</div>
+                <div id="strukSubtotal">Rp 0</div>
+            </div>
+            <div class="struk-summary-row">
+                <div>Pajak (10%):</div>
+                <div id="strukTax">Rp 0</div>
+            </div>
+            <div class="struk-summary-row total">
+                <div>TOTAL:</div>
+                <div id="strukTotal">Rp 0</div>
+            </div>
+        </div>
+        
+        <div class="struk-payment-method" id="strukPaymentMethod">
+            <!-- Metode pembayaran akan ditampilkan di sini -->
+        </div>
+        
+        <div class="struk-footer">
+            <p>Terima kasih atas kunjungan Anda</p>
+            <p>Barang yang sudah dibeli tidak dapat dikembalikan</p>
+        </div>
+    </div>
+    
+    <!-- Konfirmasi Pembayaran -->
+    <div id="paymentConfirm" class="payment-confirm">
+        <h3>Konfirmasi Pembayaran</h3>
+        <div class="payment-details" id="paymentDetails"></div>
+        <button id="confirmPaymentBtn" class="confirm-btn" onclick="processPayment()">Konfirmasi Pembayaran</button>
+    </div>
+    
+    <!-- Pesan Sukses -->
+    <div id="successMessage" class="success-message">
+        <h3>Pembayaran Berhasil!</h3>
+        <p>Terima kasih telah melakukan pembayaran. Pesanan Anda sedang diproses.</p>
+        <button class="new-order-btn" onclick="resetForm()">Buat Pesanan Baru</button>
+    </div>
+</div>
+<script>
+    // LOGIN
+    function login() {
+        const user = document.getElementById("username").value.trim().toLowerCase();
+        const pass = document.getElementById("password").value.trim();
+        
+        // Debug: Tampilkan nilai yang diinput
+        console.log("Username input:", user);
+        console.log("Password input:", pass);
+        console.log("Username valid:", user === "ekiw");
+        console.log("Password valid:", pass === "222");
+        
+        // Username & Password default
+        if (user === "ekiw" && pass === "222") {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("menuSection").style.display = "block";
+            console.log("Login berhasil!");
+        } else {
+            alert("Username atau Password salah!\n\nUsername: ekiw\nPassword: 222");
+            console.log("Login gagal!");
+        }
+    }
+    
+    // Tambahkan event listener untuk Enter key pada input password
+    document.addEventListener('DOMContentLoaded', function() {
+        const passwordInput = document.getElementById("password");
+        passwordInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                login();
+            }
+        });
+    });
+    
+    // HITUNG TOTAL DAN GENERATE STRUK
+    function generateReceipt() {
+        const items = document.querySelectorAll('input[type="number"]');
+        let subtotal = 0;
+        let orderItems = [];
+        
+        items.forEach(item => {
+            const qty = parseInt(item.value);
+            if (qty > 0) {
+                const nama = item.dataset.nama;
+                const harga = parseInt(item.dataset.harga);
+                const itemSubtotal = qty * harga;
+                subtotal += itemSubtotal;
+                orderItems.push({nama, qty, harga, subtotal: itemSubtotal});
+            }
+        });
+        
+        if (subtotal === 0) {
+            alert("Silakan pilih menu terlebih dahulu!");
+            return;
+        }
+        
+        // Hitung pajak 10%
+        const taxRate = 0.1; // 10%
+        const taxAmount = Math.round(subtotal * taxRate);
+        const total = subtotal + taxAmount;
+        
+        // Ambil metode pembayaran yang dipilih
+        const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+        
+        // Generate struk yang lebih bagus
+        generateImprovedReceipt(orderItems, subtotal, taxAmount, total, paymentMethod);
+        
+        // Tampilkan konfirmasi pembayaran
+        showPaymentConfirmation(orderItems, subtotal, taxAmount, total, paymentMethod);
+    }
+    
+    // Fungsi untuk generate struk yang lebih bagus
+    function generateImprovedReceipt(orderItems, subtotal, taxAmount, total, paymentMethod) {
+        // Tampilkan container struk
+        const strukContainer = document.getElementById('strukContainer');
+        strukContainer.style.display = 'block';
+        
+        // Generate tanggal dan waktu
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('id-ID');
+        const timeStr = now.toLocaleTimeString('id-ID');
+        
+        // Generate nomor transaksi acak
+        const transactionNumber = 'TRX' + now.getFullYear().toString() + 
+                                 (now.getMonth() + 1).toString().padStart(2, '0') + 
+                                 now.getDate().toString().padStart(2, '0') + 
+                                 Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        
+        // Set informasi struk
+        document.getElementById('strukDate').textContent = dateStr;
+        document.getElementById('strukTime').textContent = timeStr;
+        document.getElementById('strukNumber').textContent = transactionNumber;
+        document.getElementById('strukKasir').textContent = 'ekiw';
+        
+        // Set item pesanan
+        const strukItems = document.getElementById('strukItems');
+        strukItems.innerHTML = '';
+        
+        orderItems.forEach(item => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'struk-item';
+            
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'struk-item-name';
+            nameDiv.textContent = item.nama;
+            
+            const qtyDiv = document.createElement('div');
+            qtyDiv.className = 'struk-item-qty';
+            qtyDiv.textContent = item.qty + 'x';
+            
+            const priceDiv = document.createElement('div');
+            priceDiv.className = 'struk-item-price';
+            priceDiv.textContent = 'Rp ' + item.subtotal.toLocaleString('id-ID');
+            
+            itemDiv.appendChild(nameDiv);
+            itemDiv.appendChild(qtyDiv);
+            itemDiv.appendChild(priceDiv);
+            
+            strukItems.appendChild(itemDiv);
+        });
+        
+        // Set total pembayaran
+        document.getElementById('strukSubtotal').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+        document.getElementById('strukTax').textContent = 'Rp ' + taxAmount.toLocaleString('id-ID');
+        document.getElementById('strukTotal').textContent = 'Rp ' + total.toLocaleString('id-ID');
+        
+        // Set metode pembayaran
+        const paymentMethodDiv = document.getElementById('strukPaymentMethod');
+        paymentMethodDiv.innerHTML = '';
+        
+        let paymentText = '';
+        let paymentIcon = '';
+        
+        switch (paymentMethod) {
+            case "tunai":
+                paymentText = 'Tunai';
+                paymentIcon = 'https://cdn1-production-images-kly.akamaized.net/dV5G0GNaQcGqzre8cELS9pOUhAk=/800x450/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/2094530/original/081930000_1523966205-Banner__4_.jpg';
+                break;
+            case "transfer":
+                paymentText = 'Transfer Bank';
+                paymentIcon = ' https://e7.pngegg.com/pngimages/382/83/png-clipart-bank-transfer-logo-wire-transfer-electronic-funds-transfer-bank-payment-computer-icons-bank-text-rectangle.png';
+                break;
+            case "qris":
+                paymentText = 'QRIS';
+                paymentIcon = ' https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ_xvw4hXHiOn47jBHaalilegZr1NEnDPjaw&s';
+                break;
+            case "dana":
+                paymentText = 'DANA';
+                paymentIcon = ' https://career.amikom.ac.id/images/company/cover/1637497527.jpeg';
+                break;
+            case "gopay":
+                paymentText = 'GoPay';
+                paymentIcon = ' https://cdn.prod.website-files.com/62b477ccbf74cf1bbe23236d/64ad767d9067ac30b4d0d1b7_Virtual%20Account%20GoPay%201.jpeg';
+                break;
+            case "ovo":
+                paymentText = 'OVO';
+                paymentIcon = 'https://harianmuba.bacakoran.co/upload/a658f4f33c71af8d056004357654bd86.jpg';
+                break;
+        }
+        
+        paymentMethodDiv.innerHTML = `
+            <strong>Metode Pembayaran:</strong><br>
+            <img src="${paymentIcon}" alt="${paymentText}" style="height: 24px; vertical-align: middle; margin-right: 5px;">
+            ${paymentText}
+        `;
+    }
+    
+    // Fungsi untuk menampilkan konfirmasi pembayaran
+    function showPaymentConfirmation(orderItems, subtotal, taxAmount, total, paymentMethod) {
+        const paymentConfirm = document.getElementById('paymentConfirm');
+        const paymentDetails = document.getElementById('paymentDetails');
+        
+        // Generate detail pembayaran
+        let detailsHTML = '<p><strong>Detail Pesanan:</strong></p>';
+        orderItems.forEach(item => {
+            detailsHTML += `<p>${item.nama} x${item.qty} = Rp ${item.subtotal.toLocaleString('id-ID')}</p>`;
+        });
+        
+        detailsHTML += `<p><strong>Subtotal: Rp ${subtotal.toLocaleString('id-ID')}</strong></p>`;
+        detailsHTML += `<p><strong>Pajak (10%): Rp ${taxAmount.toLocaleString('id-ID')}</strong></p>`;
+        detailsHTML += `<p><strong>Total Pembayaran: Rp ${total.toLocaleString('id-ID')}</strong></p>`;
+        detailsHTML += `<p><strong>Metode Pembayaran: ${getPaymentMethodName(paymentMethod)}</strong></p>`;
+        
+        // Tambahkan input khusus berdasarkan metode pembayaran
+        if (paymentMethod === 'tunai') {
+            detailsHTML += `<div class="input-group">
+                <label for="cashAmount">Jumlah Uang:</label>
+                <input type="number" id="cashAmount" min="${total}" class="input-field" placeholder="Masukkan jumlah uang">
+            </div>`;
+        } else if (paymentMethod === 'transfer') {
+            detailsHTML += `<div class="input-group">
+                <p><strong>Informasi Rekening:</strong></p>
+                <p>Bank: BCA</p>
+                <p>No. Rekening: 212121</p>
+                <p>Atas Nama: Rumah Makan Ekiw</p>
+            </div>`;
+        } else if (['dana', 'gopay', 'ovo', 'qris'].includes(paymentMethod)) {
+            detailsHTML += `<div class="input-group">
+                <label for="phoneNumber">Nomor Telepon:</label>
+                <input type="tel" id="phoneNumber" class="input-field" placeholder="Masukkan nomor telepon terdaftar">
+                <p style="font-size: 12px; color: #666; margin-top: 5px;">Masukkan nomor telepon yang terdaftar pada aplikasi ${getPaymentMethodName(paymentMethod)}</p>
+            </div>`;
+        }
+        
+        paymentDetails.innerHTML = detailsHTML;
+        paymentConfirm.style.display = 'block';
+        
+        // Reset pesan sukses
+        document.getElementById('successMessage').style.display = 'none';
+    }
+    
+    // Fungsi untuk memproses pembayaran
+    function processPayment() {
+        const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+        const confirmBtn = document.getElementById('confirmPaymentBtn');
+        let phoneNumber = '';
+        
+        // Validasi untuk pembayaran tunai
+        if (paymentMethod === 'tunai') {
+            const cashAmount = document.getElementById('cashAmount').value;
+            const total = parseInt(document.getElementById('strukTotal').textContent.replace(/[^0-9]/g, ''));
+            
+            if (!cashAmount || parseInt(cashAmount) < total) {
+                alert("Jumlah uang tidak mencukupi!");
+                return;
+            }
+        }
+        
+        // Validasi untuk pembayaran digital
+        if (['dana', 'gopay', 'ovo', 'qris'].includes(paymentMethod)) {
+            phoneNumber = document.getElementById('phoneNumber').value;
+            
+            // Validasi nomor telepon
+            if (!phoneNumber) {
+                alert("Silakan masukkan nomor telepon!");
+                return;
+            }
+            
+            // Validasi format nomor telepon Indonesia (sederhana)
+            if (!/^08[0-9]{8,12}$/.test(phoneNumber)) {
+                alert("Format nomor telepon tidak valid! Gunakan format 08xxxxxxxxxx");
+                return;
+            }
+        }
+        
+        // Tampilkan loading
+        confirmBtn.innerHTML = '<span class="loading"></span> Memproses...';
+        confirmBtn.disabled = true;
+        
+        // Simulasi proses pembayaran
+        setTimeout(() => {
+            // Sembunyikan konfirmasi pembayaran
+            document.getElementById('paymentConfirm').style.display = 'none';
+            
+            // Tampilkan pesan sukses
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Reset tombol
+            confirmBtn.innerHTML = 'Konfirmasi Pembayaran';
+            confirmBtn.disabled = false;
+            
+            // Jika pembayaran tunai, tampilkan kembalian
+            if (paymentMethod === 'tunai') {
+                const cashAmount = parseInt(document.getElementById('cashAmount').value);
+                const total = parseInt(document.getElementById('strukTotal').textContent.replace(/[^0-9]/g, ''));
+                const change = cashAmount - total;
+                
+                if (change > 0) {
+                    successMessage.innerHTML += `<p><strong>Kembalian: Rp ${change.toLocaleString('id-ID')}</strong></p>`;
+                }
+            }
+            
+            // Jika pembayaran digital, tampilkan nomor telepon
+            if (['dana', 'gopay', 'ovo', 'qris'].includes(paymentMethod)) {
+                successMessage.innerHTML += `<p><strong>Nomor Telepon: ${phoneNumber}</strong></p>`;
+                successMessage.innerHTML += `<p>Pembayaran melalui ${getPaymentMethodName(paymentMethod)} akan diproses ke nomor tersebut.</p>`;
+            }
+            
+            // Tambahkan tombol untuk pesanan baru
+            successMessage.innerHTML += `<button class="new-order-btn" onclick="resetForm()">Buat Pesanan Baru</button>`;
+            
+            // Tidak ada reset otomatis, struk akan tetap ditampilkan
+        }, 2000);
+    }
+    
+    // Fungsi untuk mendapatkan nama metode pembayaran
+    function getPaymentMethodName(method) {
+        switch (method) {
+            case 'dana': return 'DANA';
+            case 'gopay': return 'GoPay';
+            case 'ovo': return 'OVO';
+            case 'qris': return 'QRIS';
+            case 'tunai': return 'Tunai';
+            case 'transfer': return 'Transfer Bank';
+            default: return 'Metode Pembayaran';
+        }
+    }
+    
+    // Fungsi untuk mereset form
+    function resetForm() {
+        // Reset semua input jumlah
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.value = 0;
+        });
+        
+        // Sembunyikan struk
+        document.getElementById('strukContainer').style.display = 'none';
+        
+        // Sembunyikan pesan sukses
+        document.getElementById('successMessage').style.display = 'none';
+        
+        // Reset metode pembayaran ke default
+        document.querySelector('input[name="payment"][value="dana"]').checked = true;
+    }
+</script>
+</body>
+</html>
